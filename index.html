@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيادة د. محمود مصطفى حجازي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #131318;
+            --gold: #d4af37;
+            --gold-hover: #f1c94c;
+            --text-main: #f5f5f7;
+            --text-muted: #9ca3af;
+            --border: rgba(212, 175, 55, 0.22);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.7; overflow-x: hidden; }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(10, 10, 12, 0.88); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border); padding: 15px 6%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 1.35rem; font-weight: 900; color: var(--gold); letter-spacing: 0.5px; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #b58e22);
+            color: #000; padding: 10px 24px; border-radius: 8px;
+            font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+            transition: 0.3s; display: inline-block;
+        }
+        .btn-gold:hover { background: var(--gold-hover); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 120px 6% 60px;
+            background: radial-gradient(circle at top, rgba(212, 175, 55, 0.14), transparent 65%);
+        }
+        .badge {
+            border: 1px solid var(--gold); color: var(--gold); padding: 6px 18px;
+            border-radius: 50px; font-size: 0.85rem; margin-bottom: 20px; background: rgba(212, 175, 55, 0.08);
+        }
+        .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; margin-bottom: 15px; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { max-width: 650px; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 35px; }
+        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .btn-outline {
+            border: 1px solid var(--gold); color: var(--gold); padding: 10px 24px;
+            border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s;
+        }
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.12); }
+
+        /* Sections */
+        section { padding: 80px 6%; max-width: 1200px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2rem; color: var(--gold); margin-bottom: 8px; }
+        .section-title p { color: var(--text-muted); }
+
+        /* Services Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 25px; }
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            padding: 30px; border-radius: 16px; transition: 0.35s;
+        }
+        .card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+        .card h3 { color: var(--gold); margin-bottom: 12px; font-size: 1.25rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Info & Booking */
+        .booking-wrapper {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px; background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 35px;
+        }
+        .info-item { margin-bottom: 22px; }
+        .info-item strong { display: block; color: var(--gold); font-size: 1.05rem; margin-bottom: 4px; }
+        .info-item span { color: var(--text-muted); font-size: 0.95rem; }
+
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input, select, textarea {
+            width: 100%; padding: 13px 16px; border-radius: 10px;
+            background: #0a0a0c; border: 1px solid var(--border);
+            color: var(--text-main); font-size: 0.95rem; outline: none;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+
+        footer {
+            text-align: center; padding: 30px 6%; border-top: 1px solid var(--border);
+            color: var(--text-muted); font-size: 0.9rem; margin-top: 50px;
+        }
+
+        @media (max-width: 768px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">محمود مصطفى حجازي</div>
+        <ul class="nav-links">
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#booking">الحجز والمواعيد</a></li>
+            <li><a href="#location">العنوان</a></li>
+        </ul>
+        <a href="#booking" class="btn-gold">احجز موعدك</a>
+    </nav>
+
+    <header class="hero">
+        <div class="badge">★ يفضل الحجز المسبق لضمان أفضل خدمة</div>
+        <h1>عيادة د. <span>محمود مصطفى حجازي</span></h1>
+        <p>نقدم أعلى معايير الجودة والاحترافية في قلب الوراق. التزام تام بالمواعيد واهتمام بأدق التفاصيل لخدمتكم على أكمل وجه.</p>
+        <div class="hero-btns">
+            <a href="#booking" class="btn-gold">حجز موعد الآن</a>
+            <a href="https://maps.app.goo.gl/362L5tHJ1QujWXPZ7" target="_blank" class="btn-outline">الموقع على الخريطة</a>
+        </div>
+    </header>
+
+    <section id="services">
+        <div class="section-title">
+            <h2>خدماتنا المتميزة</h2>
+            <p>نخبة من الخدمات الاحترافية المصممة لتلبية احتياجاتكم</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>الكشف والمتابعة الطبية</h3>
+                <p>وصف مختصر واحترافي للخدمة الأساسية التي يقدمها المكان بأعلى جودة ودقة.</p>
+            </div>
+            <div class="card">
+                <h3>الاستشارات التشخيصية</h3>
+                <p>استشارات ومتابعة مستمرة مع فريق متخصص لضمان تحقيق أفضل النتائج الممكنة.</p>
+            </div>
+            <div class="card">
+                <h3>رعاية دقيقة بدون انتظار</h3>
+                <p>تجهيزات حديثة ونظام مواعيد دقيق يضمن راحتك وعدم الانتظار.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking">
+        <div class="section-title">
+            <h2>الحجز والتواصل</h2>
+            <p>نظراً للإقبال، يُرجى تأكيد الحجز مسبقاً قبل الحضور</p>
+        </div>
+        <div class="booking-wrapper" id="location">
+            <div>
+                <div class="info-item">
+                    <strong>📍 العنوان</strong>
+                    <span>تقاطع شارع القومية مع العروبة، الوراق، الجيزة</span>
+                </div>
+                <div class="info-item">
+                    <strong>🕒 مواعيد العمل</strong>
+                    <span>يومياً من 12:00 ظهراً حتى 10:00 مساءً (يفضل الحجز المسبق)</span>
+                </div>
+                <div class="info-item">
+                    <strong>🗺️ الاتجاهات</strong>
+                    <span><a href="https://maps.app.goo.gl/362L5tHJ1QujWXPZ7" target="_blank" style="color: var(--gold);">اضغط هنا لفتح الموقع على Google Maps</a></span>
+                </div>
+            </div>
+
+            <form onsubmit="sendWhatsApp(event)">
+                <input type="text" id="name" placeholder="الاسم بالكامل" required>
+                <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+                <select id="service">
+                    <option value="الكشف والمتابعة الطبية">اختر الخدمة المطلوبة...</option>
+                    <option value="الكشف والمتابعة الطبية">الكشف والمتابعة الطبية</option>
+                    <option value="الاستشارات التشخيصية">الاستشارات التشخيصية</option>
+                    <option value="استشارة عامة">استشارة عامة</option>
+                </select>
+                <input type="date" id="date" required>
+                <button type="submit" class="btn-gold">تأكيد الحجز عبر واتساب</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 جميع الحقوق محفوظة لـ محمود مصطفى حجازي
+    </footer>
+
+    <script>
+        function sendWhatsApp(e) {
+            e.preventDefault();
+            const whatsappNumber = "201099095395"; // ضع رقم الواتساب هنا بدون +
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+
+            const msg = `مرحباً، أرغب في حجز موعد مسبق:%0A- الاسم: ${name}%0A- الهاتف: ${phone}%0A- الخدمة: ${service}%0A- التاريخ المقترح: ${date}`;
+            window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
+
