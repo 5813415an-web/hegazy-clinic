@@ -174,7 +174,7 @@
                     <option value="الاستشارات التشخيصية">الاستشارات التشخيصية</option>
                     <option value="استشارة عامة">استشارة عامة</option>
                 </select>
-                <input type="date" id="date" required>
+                <input type="text" id="date" placeholder="المعاد" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" required>
                 <button type="submit" class="btn-gold">تأكيد الحجز عبر واتساب</button>
             </form>
         </div>
